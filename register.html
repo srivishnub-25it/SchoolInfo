@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | StudentInfo ERP</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-showcase">
+      <div class="auth-brand">
+        <img src="assets/images/logo.svg" alt="StudentInfo Logo">
+        <div>
+          <h1>StudentInfo</h1>
+          <span>Sri Sakthi College of Engineering &amp; Technology</span>
+        </div>
+      </div>
+
+      <div class="auth-hero">
+        <div class="auth-hero-badge">
+          <i data-lucide="user-plus" style="width:15px;height:15px;"></i>
+          Faculty &amp; Staff Onboarding
+        </div>
+        <h2>Join the Digital Campus Workspace</h2>
+        <p>Register your faculty or administrative coordinator account to manage student profiles, semester grades, daily attendance, and fee records effortlessly.</p>
+        <div class="auth-highlights">
+          <div class="auth-highlight-card">
+            <strong>30+ Records</strong>
+            <span>Pre-loaded Tamil Student Registry</span>
+          </div>
+          <div class="auth-highlight-card">
+            <strong>Instant Access</strong>
+            <span>Role-ready ERP Workspace</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-footer-note">
+        &copy; 2026 StudentInfo Campus ERP. Coimbatore, Tamil Nadu.
+      </div>
+    </section>
+
+    <section class="auth-form-side">
+      <div class="auth-card" style="max-width:500px;">
+        <div class="auth-card-header">
+          <h2>Create an account</h2>
+          <p>Register to access the StudentInfo management dashboard.</p>
+        </div>
+
+        <div id="regAlert" class="auth-alert"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-grid" style="gap:12px;">
+            <div class="form-group full">
+              <label class="form-label" for="regName">Full Name <span class="req">*</span></label>
+              <input type="text" id="regName" class="form-control" placeholder="e.g., Dr. K. Saravanan" required>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="regEmail">Institutional Email <span class="req">*</span></label>
+              <input type="email" id="regEmail" class="form-control" placeholder="saravanan.k@studentinfo.edu.in" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regRole">Role <span class="req">*</span></label>
+              <select id="regRole" class="form-control" required>
+                <option value="Faculty Coordinator">Faculty Coordinator</option>
+                <option value="Administrator">Administrator</option>
+                <option value="Accounts Officer">Accounts Officer</option>
+                <option value="Exam Cell Staff">Exam Cell Staff</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regDept">Department <span class="req">*</span></label>
+              <select id="regDept" class="form-control" required></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regPassword">Password <span class="req">*</span></label>
+              <div class="password-wrap">
+                <input type="password" id="regPassword" class="form-control" placeholder="Min 6 chars" required>
+                <button type="button" class="password-toggle" id="toggleRegPwd" aria-label="Toggle password">
+                  <i data-lucide="eye" style="width:18px;height:18px;"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regConfirm">Confirm Password <span class="req">*</span></label>
+              <input type="password" id="regConfirm" class="form-control" placeholder="Re-enter password" required>
+            </div>
+          </div>
+
+          <label class="checkbox-label" style="margin:14px 0 18px;font-size:0.82rem;">
+            <input type="checkbox" id="regTerms" required>
+            <span>I confirm institutional authorization to access student records.</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <i data-lucide="check-circle-2"></i>
+            Create Account
+          </button>
+        </form>
+
+        <p class="auth-divider-text">
+          Already have an account? <a href="login.html" class="auth-link">Sign in here</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const theme = localStorage.getItem(window.SI.Constants.THEME_KEY) || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      if (window.lucide) window.lucide.createIcons();
+
+      const deptSelect = document.getElementById('regDept');
+      window.SI.Constants.DEPARTMENTS.forEach((d) => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        deptSelect.appendChild(opt);
+      });
+
+      const pwdEl = document.getElementById('regPassword');
+      document.getElementById('toggleRegPwd').addEventListener('click', function () {
+        const isPwd = pwdEl.type === 'password';
+        pwdEl.type = isPwd ? 'text' : 'password';
+        this.innerHTML = isPwd ? '<i data-lucide="eye-off" style="width:18px;height:18px;"></i>' : '<i data-lucide="eye" style="width:18px;height:18px;"></i>';
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      document.getElementById('registerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const alertBox = document.getElementById('regAlert');
+        alertBox.className = 'auth-alert';
+
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const role = document.getElementById('regRole').value;
+        const department = deptSelect.value;
+        const password = pwdEl.value;
+        const confirm = document.getElementById('regConfirm').value;
+        const terms = document.getElementById('regTerms').checked;
+
+        if (name.length < 3) {
+          alertBox.textContent = 'Please enter your full name (at least 3 characters).';
+          alertBox.className = 'auth-alert error';
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          alertBox.textContent = 'Please enter a valid email address.';
+          alertBox.className = 'auth-alert error';
+          return;
+        }
+        if (password.length < 6) {
+          alertBox.textContent = 'Password must be at least 6 characters long.';
+          alertBox.className = 'auth-alert error';
+          return;
+        }
+        if (password !== confirm) {
+          alertBox.textContent = 'Passwords do not match.';
+          alertBox.className = 'auth-alert error';
+          return;
+        }
+        if (!terms) {
+          alertBox.textContent = 'Please confirm institutional authorization to proceed.';
+          alertBox.className = 'auth-alert error';
+          return;
+        }
+
+        const res = window.SI.Auth.register({ name, email, role, department, password });
+        if (!res.ok) {
+          alertBox.textContent = res.message;
+          alertBox.className = 'auth-alert error';
+          return;
+        }
+
+        window.SI.Auth.setSession(res.user, true);
+        alertBox.textContent = 'Account created successfully! Redirecting to dashboard...';
+        alertBox.className = 'auth-alert success';
+        setTimeout(() => {
+          window.location.href = 'pages/dashboard.html';
+        }, 500);
+      });
+    })();
+  </script>
+</body>
+</html>

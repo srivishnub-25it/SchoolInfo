@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Management | StudentInfo ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <main class="page-content" id="pageMainContent">
+      <div class="page-header">
+        <div>
+          <h2>Attendance Management</h2>
+          <p>Mark daily attendance, track late arrivals, and monitor 75% eligibility thresholds.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" id="exportAttCsvBtn">
+            <i data-lucide="download"></i>
+            Export Report
+          </button>
+          <button type="button" class="btn btn-primary" id="saveAttendanceBtn">
+            <i data-lucide="save"></i>
+            Save Attendance
+          </button>
+        </div>
+      </div>
+
+      <section class="stats-grid-4" id="attendanceStatsGrid"></section>
+
+      <div class="card">
+        <div class="tabs-nav" id="attTabsNav">
+          <button type="button" class="tab-btn active" data-tab="mark"><i data-lucide="check-square"></i> Mark Daily Attendance</button>
+          <button type="button" class="tab-btn" data-tab="monthly"><i data-lucide="bar-chart-2"></i> Monthly Summary &amp; Analytics</button>
+        </div>
+
+        <div class="tab-panel active" id="att-tab-mark">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <input type="date" id="attDatePicker" class="form-control" style="width:auto;">
+              <div class="search-input-wrap">
+                <i data-lucide="search"></i>
+                <input type="text" id="attSearchInput" class="form-control" placeholder="Search student...">
+              </div>
+              <select id="attDeptFilter" class="form-control">
+                <option value="">All Departments</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="markAllPresentBtn">
+              <i data-lucide="check-check"></i> Mark All Present
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Student Name</th>
+                  <th>Department</th>
+                  <th>Overall %</th>
+                  <th>Mark Status</th>
+                </tr>
+              </thead>
+              <tbody id="attMarkTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="att-tab-monthly">
+          <div class="card-body">
+            <div class="dashboard-grid-2" style="margin-bottom:20px;">
+              <div>
+                <h4 style="margin-bottom:10px;">Department-wise Attendance Average (%)</h4>
+                <div class="chart-box-sm"><canvas id="attDeptChart"></canvas></div>
+              </div>
+              <div>
+                <h4 style="margin-bottom:10px;">Shortage Alert (&lt; 75% Attendance)</h4>
+                <div id="attShortageList"></div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Department</th>
+                    <th>Present Days</th>
+                    <th>Late</th>
+                    <th>Absent</th>
+                    <th>Percentage</th>
+                    <th>Indicator</th>
+                  </tr>
+                </thead>
+                <tbody id="attMonthlyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/attendance.js"></script>
+</body>
+</html>

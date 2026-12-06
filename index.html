@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentInfo – Student Information Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .entry-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      padding: 24px;
+    }
+    .entry-spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--primary-light);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="entry-screen">
+    <img src="assets/images/logo.svg" alt="StudentInfo Logo" width="56" height="56">
+    <h2>StudentInfo Campus ERP</h2>
+    <p style="color:var(--text-secondary);font-size:0.92rem;">Initializing portal session...</p>
+    <div class="entry-spinner"></div>
+    <div style="display:flex;gap:10px;margin-top:8px;">
+      <a href="login.html" class="btn btn-primary btn-sm">Go to Login</a>
+      <a href="pages/dashboard.html" class="btn btn-secondary btn-sm">Open Dashboard</a>
+    </div>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      window.SI.Storage.getData();
+      const session = window.SI.Auth.getSession();
+      window.location.replace(session ? 'pages/dashboard.html' : 'login.html');
+    })();
+  </script>
+</body>
+</html>

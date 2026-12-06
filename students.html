@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Directory | StudentInfo ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <main class="page-content" id="pageMainContent">
+      <div class="page-header">
+        <div>
+          <h2>Student Directory</h2>
+          <p id="studentCountSummary">Manage enrolled students across all engineering departments.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" id="exportStudentsCsvBtn">
+            <i data-lucide="download"></i>
+            Export CSV
+          </button>
+          <a href="student-registration.html" class="btn btn-primary">
+            <i data-lucide="user-plus"></i>
+            Add New Student
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <div class="search-input-wrap">
+              <i data-lucide="search"></i>
+              <input type="text" id="stuSearchInput" class="form-control" placeholder="Search by name, ID, or city...">
+            </div>
+            <select id="stuDeptFilter" class="form-control">
+              <option value="">All Departments</option>
+            </select>
+            <select id="stuYearFilter" class="form-control">
+              <option value="">All Years</option>
+              <option value="1">1st Year</option>
+              <option value="2">2nd Year</option>
+              <option value="3">3rd Year</option>
+              <option value="4">4th Year</option>
+            </select>
+            <select id="stuStatusFilter" class="form-control">
+              <option value="">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="On Leave">On Leave</option>
+              <option value="Probation">Probation</option>
+              <option value="Graduated">Graduated</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetStuFiltersBtn">Reset</button>
+        </div>
+
+        <div class="table-responsive students-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="id">Student ID ↕</th>
+                <th class="sortable" data-sort="fullName">Full Name ↕</th>
+                <th class="sortable" data-sort="department">Department ↕</th>
+                <th class="sortable" data-sort="year">Year ↕</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th class="sortable" data-sort="academicStatus">Status ↕</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards-list" id="studentsMobileList"></div>
+
+        <div class="pagination-bar" id="studentsPaginationBar"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Student Modal -->
+  <div class="modal-overlay" id="editStudentModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Student Record</h3>
+        <button type="button" class="modal-close" onclick="window.SI.App.closeModal('editStudentModal')"><i data-lucide="x"></i></button>
+      </div>
+      <form id="editStudentForm">
+        <div class="modal-body">
+          <input type="hidden" id="editStuId">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Full Name <span class="req">*</span></label>
+              <input type="text" id="editFullName" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email <span class="req">*</span></label>
+              <input type="email" id="editEmail" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone <span class="req">*</span></label>
+              <input type="text" id="editPhone" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Department <span class="req">*</span></label>
+              <select id="editDepartment" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Year</label>
+              <select id="editYear" class="form-control">
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Semester</label>
+              <select id="editSemester" class="form-control">
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Academic Status</label>
+              <select id="editStatus" class="form-control">
+                <option value="Active">Active</option>
+                <option value="On Leave">On Leave</option>
+                <option value="Probation">Probation</option>
+                <option value="Graduated">Graduated</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">CGPA</label>
+              <input type="number" id="editCgpa" class="form-control" min="0" max="10" step="0.01">
+            </div>
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <input type="text" id="editCity" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Guardian Name</label>
+              <input type="text" id="editFatherName" class="form-control">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="window.SI.App.closeModal('editStudentModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteStudentModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">Confirm Deletion</h3>
+        <button type="button" class="modal-close" onclick="window.SI.App.closeModal('deleteStudentModal')"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.92rem;color:var(--text-secondary);">
+          Are you sure you want to remove <strong id="deleteStudentName" style="color:var(--text-primary);"></strong> from the student registry? This will also remove linked academic, fee, and document records.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="window.SI.App.closeModal('deleteStudentModal')">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteStuBtn">Delete Student</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/students.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | StudentInfo ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <main class="page-content" id="pageMainContent">
+      <div class="page-header">
+        <div>
+          <h2>Portal Settings &amp; Preferences</h2>
+          <p>Manage your user profile, security, notifications, appearance, and ERP data.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-danger" id="settingsLogoutBtn">
+            <i data-lucide="log-out"></i>
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid-2">
+        <!-- User Profile Settings -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title"><i data-lucide="user-cog"></i> User Profile Settings</h3>
+              <p class="card-subtitle">Update your displayed administrator or faculty profile</p>
+            </div>
+          </div>
+          <form id="profileSettingsForm" class="card-body">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label class="form-label">Full Name <span class="req">*</span></label>
+                <input type="text" id="setProfileName" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="setProfileEmail" class="form-control" readonly style="background:var(--bg-subtle);">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="text" id="setProfilePhone" class="form-control">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Role</label>
+                <input type="text" id="setProfileRole" class="form-control">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Department</label>
+                <input type="text" id="setProfileDept" class="form-control">
+              </div>
+            </div>
+            <div style="margin-top:16px;text-align:right;">
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Account Security -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title"><i data-lucide="shield-lock"></i> Account Security</h3>
+              <p class="card-subtitle">Update your portal login password</p>
+            </div>
+          </div>
+          <form id="passwordSettingsForm" class="card-body">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label class="form-label">Current Password <span class="req">*</span></label>
+                <input type="password" id="setCurrPwd" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">New Password <span class="req">*</span></label>
+                <input type="password" id="setNewPwd" class="form-control" minlength="6" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Confirm Password <span class="req">*</span></label>
+                <input type="password" id="setConfPwd" class="form-control" minlength="6" required>
+              </div>
+            </div>
+            <div style="margin-top:16px;text-align:right;">
+              <button type="submit" class="btn btn-primary">Update Password</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="dashboard-grid-2">
+        <!-- Appearance & Notifications -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title"><i data-lucide="sliders-horizontal"></i> Appearance &amp; Notifications</h3>
+              <p class="card-subtitle">Theme and alert preferences saved in browser</p>
+            </div>
+          </div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border-light);">
+              <div>
+                <div style="font-weight:600;">Dark Mode Theme</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">Switch between crisp light and dark ERP interface</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="darkModeSwitch">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-weight:600;">Pending Fee Alerts</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">Highlight overdue student fee balances</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="notifFeeSwitch">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-weight:600;">Attendance Shortage Warnings</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">Notify when student attendance drops below 75%</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="notifAttSwitch">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-weight:600;">New Student Admissions</div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">Show alerts when new students are enrolled</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="notifAdmSwitch">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Application Info & Data Backup -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title"><i data-lucide="info"></i> Application &amp; Data Management</h3>
+              <p class="card-subtitle">System metadata and LocalStorage backup controls</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="info-kv-grid" style="margin-bottom:20px;">
+              <div class="kv-item"><div class="kv-label">Application</div><div class="kv-val">StudentInfo Campus ERP v1.0</div></div>
+              <div class="kv-item"><div class="kv-label">Storage Engine</div><div class="kv-val">Browser LocalStorage (Client-Side)</div></div>
+              <div class="kv-item"><div class="kv-label">Institution</div><div class="kv-val" id="appInfoInst"></div></div>
+              <div class="kv-item"><div class="kv-label">Active Term</div><div class="kv-val" id="appInfoTerm"></div></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" id="exportBackupBtn">
+                <i data-lucide="download"></i> Export JSON Backup
+              </button>
+              <button type="button" class="btn btn-ghost-danger" id="resetDemoDataBtn">
+                <i data-lucide="rotate-ccw"></i> Reset Demo Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/settings.js"></script>
+</body>
+</html>

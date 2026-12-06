@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile | StudentInfo ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <main class="page-content" id="pageMainContent">
+      <div class="page-header">
+        <div>
+          <h2>Student Profile</h2>
+          <p>Comprehensive 360° academic, attendance, fee, and document view.</p>
+        </div>
+        <div class="header-actions">
+          <select id="profileStudentSwitcher" class="form-control" style="width:auto;min-width:230px;"></select>
+          <button type="button" class="btn btn-primary" id="openEditProfileBtn">
+            <i data-lucide="pencil"></i>
+            Edit Profile
+          </button>
+        </div>
+      </div>
+
+      <!-- Profile Hero Banner -->
+      <section class="profile-banner" id="profileBanner"></section>
+
+      <!-- Key Metrics Strip -->
+      <section class="stats-grid-4" id="profileMetricsGrid"></section>
+
+      <!-- Tabbed Workspace -->
+      <div class="card">
+        <div class="tabs-nav" id="profileTabsNav">
+          <button type="button" class="tab-btn active" data-tab="overview"><i data-lucide="user"></i> Overview</button>
+          <button type="button" class="tab-btn" data-tab="academics"><i data-lucide="graduation-cap"></i> Academic Records</button>
+          <button type="button" class="tab-btn" data-tab="attendance"><i data-lucide="calendar-check"></i> Attendance</button>
+          <button type="button" class="tab-btn" data-tab="fees"><i data-lucide="indian-rupee"></i> Fees</button>
+          <button type="button" class="tab-btn" data-tab="documents"><i data-lucide="folder"></i> Documents</button>
+        </div>
+
+        <div class="card-body">
+          <div class="tab-panel active" id="tab-overview"></div>
+          <div class="tab-panel" id="tab-academics"></div>
+          <div class="tab-panel" id="tab-attendance"></div>
+          <div class="tab-panel" id="tab-fees"></div>
+          <div class="tab-panel" id="tab-documents"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Student Profile</h3>
+        <button type="button" class="modal-close" onclick="window.SI.App.closeModal('editProfileModal')"><i data-lucide="x"></i></button>
+      </div>
+      <form id="editProfileForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Full Name <span class="req">*</span></label>
+              <input type="text" id="profEditName" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Department</label>
+              <select id="profEditDept" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Year</label>
+              <select id="profEditYear" class="form-control">
+                <option value="1">1st Year</option><option value="2">2nd Year</option>
+                <option value="3">3rd Year</option><option value="4">4th Year</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Semester</label>
+              <select id="profEditSem" class="form-control">
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone <span class="req">*</span></label>
+              <input type="text" id="profEditPhone" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email <span class="req">*</span></label>
+              <input type="email" id="profEditEmail" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Blood Group</label>
+              <input type="text" id="profEditBlood" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Academic Status</label>
+              <select id="profEditStatus" class="form-control">
+                <option value="Active">Active</option><option value="On Leave">On Leave</option>
+                <option value="Probation">Probation</option><option value="Graduated">Graduated</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Permanent Address</label>
+              <input type="text" id="profEditPermAddr" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Father's / Guardian Name</label>
+              <input type="text" id="profEditFather" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Guardian Contact</label>
+              <input type="text" id="profEditGuardPhone" class="form-control">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Profile Photo (Optional, max 500KB)</label>
+              <input type="file" id="profEditPhoto" class="form-control" accept="image/*" style="padding-top:8px;">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="window.SI.App.closeModal('editProfileModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/student-profile.js"></script>
+</body>
+</html>

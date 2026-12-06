@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | StudentInfo ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <main class="page-content" id="pageMainContent">
+      <div class="page-header">
+        <div>
+          <h2 id="welcomeHeading">Academic Overview</h2>
+          <p>Real-time campus metrics across departments, attendance, grades, and fee collections.</p>
+        </div>
+        <div class="header-actions">
+          <a href="student-registration.html" class="btn btn-primary">
+            <i data-lucide="user-plus"></i>
+            Register Student
+          </a>
+          <a href="reports.html" class="btn btn-secondary">
+            <i data-lucide="file-spreadsheet"></i>
+            View Reports
+          </a>
+        </div>
+      </div>
+
+      <!-- 6 Key Metrics Cards -->
+      <section class="stats-grid" id="dashboardStatsGrid"></section>
+
+      <!-- Primary Analytics Charts -->
+      <section class="dashboard-grid-asym">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Student Enrollment Trend</h3>
+              <p class="card-subtitle">Year-wise intake &amp; cumulative campus strength</p>
+            </div>
+            <span class="badge badge-success">2023 – 2026</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-box"><canvas id="enrollmentChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Department Distribution</h3>
+              <p class="card-subtitle">Active students across 7 engineering streams</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-box"><canvas id="departmentChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Academic, Attendance & Fee Charts -->
+      <section class="dashboard-grid-3">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Academic Performance</h3>
+              <p class="card-subtitle">Average CGPA by department</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-box-sm"><canvas id="academicPerfChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Attendance Overview</h3>
+              <p class="card-subtitle">Recent daily attendance status breakdown</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-box-sm"><canvas id="attendanceChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Fee Collection Overview</h3>
+              <p class="card-subtitle">Collected vs Pending fees (INR)</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-box-sm"><canvas id="feeOverviewChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Registrations, Activities & Upcoming Events -->
+      <section class="dashboard-grid-3">
+        <div class="card" style="grid-column: span 1;">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Recent Registrations</h3>
+              <p class="card-subtitle">Latest enrolled students</p>
+            </div>
+            <a href="students.html" class="auth-link" style="font-size:0.8rem;">View all</a>
+          </div>
+          <div class="card-body">
+            <div class="feed-list" id="recentRegistrationsList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Recent Activities</h3>
+              <p class="card-subtitle">Latest portal actions &amp; audit trail</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="feed-list" id="recentActivitiesList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Upcoming Events</h3>
+              <p class="card-subtitle">Academic calendar &amp; deadlines</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="feed-list" id="upcomingEventsList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

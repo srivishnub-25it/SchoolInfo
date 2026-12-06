@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | StudentInfo ERP</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-showcase">
+      <div class="auth-brand">
+        <img src="assets/images/logo.svg" alt="StudentInfo Logo">
+        <div>
+          <h1>StudentInfo</h1>
+          <span>Sri Sakthi College of Engineering &amp; Technology</span>
+        </div>
+      </div>
+
+      <div class="auth-hero">
+        <div class="auth-hero-badge">
+          <i data-lucide="shield-check" style="width:15px;height:15px;"></i>
+          Tamil Nadu Autonomous Engineering ERP
+        </div>
+        <h2>Smart Academic &amp; Student Lifecycle Management</h2>
+        <p>Unified digital portal for student admissions, Anna University semester grades, daily attendance analytics, fee collection receipts, and institutional compliance reports.</p>
+        <div class="auth-highlights">
+          <div class="auth-highlight-card">
+            <strong>7 Depts</strong>
+            <span>IT, CSE, AI&amp;DS, ECE, EEE, Mech &amp; Civil</span>
+          </div>
+          <div class="auth-highlight-card">
+            <strong>100% Live</strong>
+            <span>Instant LocalStorage ERP Sync</span>
+          </div>
+          <div class="auth-highlight-card">
+            <strong>CSV &amp; Print</strong>
+            <span>Official Transcripts &amp; Receipts</span>
+          </div>
+          <div class="auth-highlight-card">
+            <strong>Coimbatore</strong>
+            <span>Multi-District Student Registry</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-footer-note">
+        &copy; 2026 StudentInfo Campus ERP. Designed for Academic Excellence.
+      </div>
+    </section>
+
+    <section class="auth-form-side">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Welcome back</h2>
+          <p>Sign in with your faculty or administrator credentials.</p>
+        </div>
+
+        <div id="loginAlert" class="auth-alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label class="form-label" for="loginEmail">Institutional Email <span class="req">*</span></label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="admin@studentinfo.edu.in" required>
+            <span class="form-error" id="loginEmailErr"></span>
+          </div>
+
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label" for="loginPassword">Password <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+              <button type="button" class="password-toggle" id="toggleLoginPwd" aria-label="Show or hide password">
+                <i data-lucide="eye" style="width:18px;height:18px;"></i>
+              </button>
+            </div>
+            <span class="form-error" id="loginPwdErr"></span>
+          </div>
+
+          <div class="auth-row-between">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" checked>
+              <span>Remember me</span>
+            </label>
+            <button type="button" id="openForgotBtn" class="auth-link" style="background:none;border:none;cursor:pointer;">Forgot password?</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <i data-lucide="log-in"></i>
+            Sign In to Portal
+          </button>
+        </form>
+
+        <div class="demo-box">
+          <div class="demo-box-title">
+            <span>Demo Login Credentials</span>
+            <span class="badge badge-success">Ready to Test</span>
+          </div>
+          <div class="demo-cred-row">
+            <div>
+              <strong>Admin:</strong> <code>admin@studentinfo.edu.in</code> / <code>Admin@123</code>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="fillAdminBtn">Fill</button>
+          </div>
+          <div class="demo-cred-row">
+            <div>
+              <strong>Staff:</strong> <code>staff@studentinfo.edu.in</code> / <code>Staff@123</code>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="fillStaffBtn">Fill</button>
+          </div>
+        </div>
+
+        <p class="auth-divider-text">
+          New faculty or coordinator? <a href="register.html" class="auth-link">Create an account</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-overlay" id="forgotModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">Reset Portal Password</h3>
+        <button type="button" class="modal-close" id="closeForgotBtn"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+      </div>
+      <form id="forgotForm" novalidate>
+        <div class="modal-body">
+          <div id="forgotAlert" class="auth-alert"></div>
+          <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:14px;">
+            Enter your registered institutional email and set a new password.
+          </p>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label class="form-label" for="forgotEmail">Registered Email <span class="req">*</span></label>
+            <input type="email" id="forgotEmail" class="form-control" placeholder="admin@studentinfo.edu.in" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="forgotNewPwd">New Password <span class="req">*</span></label>
+            <input type="password" id="forgotNewPwd" class="form-control" placeholder="Minimum 6 characters" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelForgotBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Reset Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const theme = localStorage.getItem(window.SI.Constants.THEME_KEY) || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      if (window.lucide) window.lucide.createIcons();
+
+      if (window.SI.Auth.getSession()) {
+        window.location.replace('pages/dashboard.html');
+        return;
+      }
+
+      const emailEl = document.getElementById('loginEmail');
+      const pwdEl = document.getElementById('loginPassword');
+      const alertBox = document.getElementById('loginAlert');
+
+      document.getElementById('toggleLoginPwd').addEventListener('click', function () {
+        const isPwd = pwdEl.type === 'password';
+        pwdEl.type = isPwd ? 'text' : 'password';
+        this.innerHTML = isPwd ? '<i data-lucide="eye-off" style="width:18px;height:18px;"></i>' : '<i data-lucide="eye" style="width:18px;height:18px;"></i>';
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      document.getElementById('fillAdminBtn').addEventListener('click', () => {
+        emailEl.value = 'admin@studentinfo.edu.in';
+        pwdEl.value = 'Admin@123';
+        alertBox.className = 'auth-alert';
+      });
+
+      document.getElementById('fillStaffBtn').addEventListener('click', () => {
+        emailEl.value = 'staff@studentinfo.edu.in';
+        pwdEl.value = 'Staff@123';
+        alertBox.className = 'auth-alert';
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailErr = document.getElementById('loginEmailErr');
+        const pwdErr = document.getElementById('loginPwdErr');
+        emailErr.textContent = '';
+        pwdErr.textContent = '';
+        alertBox.className = 'auth-alert';
+
+        const email = emailEl.value.trim();
+        const pwd = pwdEl.value;
+        let valid = true;
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          emailErr.textContent = 'Please enter a valid email address.';
+          valid = false;
+        }
+        if (!pwd || pwd.length < 6) {
+          pwdErr.textContent = 'Password must be at least 6 characters.';
+          valid = false;
+        }
+        if (!valid) return;
+
+        const remember = document.getElementById('rememberMe').checked;
+        const res = window.SI.Auth.login(email, pwd, remember);
+        if (!res.ok) {
+          alertBox.textContent = res.message;
+          alertBox.className = 'auth-alert error';
+          return;
+        }
+
+        alertBox.textContent = 'Login successful! Redirecting to dashboard...';
+        alertBox.className = 'auth-alert success';
+        setTimeout(() => {
+          window.location.href = 'pages/dashboard.html';
+        }, 350);
+      });
+
+      // Forgot Password Modal
+      const forgotModal = document.getElementById('forgotModal');
+      const closeForgot = () => forgotModal.classList.remove('open');
+      document.getElementById('openForgotBtn').addEventListener('click', () => {
+        document.getElementById('forgotAlert').className = 'auth-alert';
+        forgotModal.classList.add('open');
+      });
+      document.getElementById('closeForgotBtn').addEventListener('click', closeForgot);
+      document.getElementById('cancelForgotBtn').addEventListener('click', closeForgot);
+
+      document.getElementById('forgotForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fEmail = document.getElementById('forgotEmail').value.trim();
+        const fPwd = document.getElementById('forgotNewPwd').value;
+        const fAlert = document.getElementById('forgotAlert');
+        if (!fEmail || fPwd.length < 6) {
+          fAlert.textContent = 'Enter a valid email and a password of at least 6 characters.';
+          fAlert.className = 'auth-alert error';
+          return;
+        }
+        const res = window.SI.Auth.resetPassword(fEmail, fPwd);
+        if (!res.ok) {
+          fAlert.textContent = res.message;
+          fAlert.className = 'auth-alert error';
+          return;
+        }
+        fAlert.textContent = 'Password updated! You can now sign in with your new password.';
+        fAlert.className = 'auth-alert success';
+        emailEl.value = fEmail;
+        pwdEl.value = '';
+        setTimeout(closeForgot, 1200);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/* ==========================================================================
+   StudentInfo ERP - Responsive Breakpoints (Desktop, Tablet, Mobile)
+   ========================================================================== */
+
+@media (max-width: 1360px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .report-tabs-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1120px) {
+  .dashboard-grid-asym,
+  .dashboard-grid-2,
+  .dashboard-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .doc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wizard-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+  .auth-showcase {
+    padding: 28px 24px;
+  }
+  .auth-hero h2 {
+    font-size: 1.65rem;
+  }
+  .auth-highlights {
+    display: none;
+  }
+
+  /* Tablet / Mobile Sidebar Drawer */
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  .sidebar-toggle-btn {
+    display: none;
+  }
+  .main-wrapper,
+  body.sidebar-collapsed .main-wrapper {
+    margin-left: 0;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .topbar-search {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    padding: 0 14px;
+  }
+  .page-content {
+    padding: 16px 14px;
+  }
+  .stats-grid,
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .form-grid,
+  .form-grid-3,
+  .info-kv-grid,
+  .doc-grid {
+    grid-template-columns: 1fr;
+  }
+  .wizard-steps {
+    grid-template-columns: 1fr;
+  }
+  .report-tabs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .user-pill-info {
+    display: none;
+  }
+  .user-pill {
+    padding: 3px;
+  }
+
+  /* Mobile card list fallback for Student Listing */
+  .students-table-wrap {
+    display: none;
+  }
+  .mobile-cards-list {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid,
+  .stats-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .auth-card {
+    padding: 24px 18px;
+  }
+  .header-actions {
+    width: 100%;
+  }
+  .header-actions .btn {
+    flex: 1;
+  }
+}

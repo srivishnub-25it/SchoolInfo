@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Records | StudentInfo ERP</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <main class="page-content" id="pageMainContent">
+      <div class="page-header">
+        <div>
+          <h2>Academic Records &amp; Grades</h2>
+          <p>Manage internal/external marks, semester GPAs, CGPAs, and official transcripts.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" id="openTranscriptSelectBtn">
+            <i data-lucide="file-text"></i>
+            Generate Transcript
+          </button>
+          <button type="button" class="btn btn-secondary" id="exportAcademicsCsvBtn">
+            <i data-lucide="download"></i>
+            Export CSV
+          </button>
+          <button type="button" class="btn btn-primary" id="addAcademicBtn">
+            <i data-lucide="plus"></i>
+            Add Record
+          </button>
+        </div>
+      </div>
+
+      <section class="stats-grid-4" id="academicStatsGrid"></section>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <div class="search-input-wrap">
+              <i data-lucide="search"></i>
+              <input type="text" id="acaSearchInput" class="form-control" placeholder="Search student name, ID, or subject...">
+            </div>
+            <select id="acaDeptFilter" class="form-control">
+              <option value="">All Departments</option>
+            </select>
+            <select id="acaSemFilter" class="form-control">
+              <option value="">All Semesters</option>
+              <option value="1">Semester 1</option><option value="2">Semester 2</option>
+              <option value="3">Semester 3</option><option value="4">Semester 4</option>
+              <option value="5">Semester 5</option><option value="6">Semester 6</option>
+              <option value="7">Semester 7</option><option value="8">Semester 8</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetAcaFiltersBtn">Reset</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Subject</th>
+                <th>Sem</th>
+                <th>Internal (40)</th>
+                <th>External (60)</th>
+                <th>Total (100)</th>
+                <th>Grade</th>
+                <th>CGPA</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="academicsTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="academicsPaginationBar"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add/Edit Academic Record Modal -->
+  <div class="modal-overlay" id="academicFormModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="academicModalTitle">Add Academic Record</h3>
+        <button type="button" class="modal-close" onclick="window.SI.App.closeModal('academicFormModal')"><i data-lucide="x"></i></button>
+      </div>
+      <form id="academicRecordForm">
+        <div class="modal-body">
+          <input type="hidden" id="acaRecId">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label">Student <span class="req">*</span></label>
+              <select id="acaStudentSelect" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject Preset</label>
+              <select id="acaSubjectPreset" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Semester <span class="req">*</span></label>
+              <select id="acaSemesterInput" class="form-control" required>
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject Code <span class="req">*</span></label>
+              <input type="text" id="acaSubCode" class="form-control" placeholder="CS3301" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Credits</label>
+              <input type="number" id="acaCredits" class="form-control" value="4" min="1" max="6" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Subject Name <span class="req">*</span></label>
+              <input type="text" id="acaSubName" class="form-control" placeholder="Data Structures and Algorithms" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Internal Marks (0-40) <span class="req">*</span></label>
+              <input type="number" id="acaInternal" class="form-control" min="0" max="40" value="34" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">External Marks (0-60) <span class="req">*</span></label>
+              <input type="number" id="acaExternal" class="form-control" min="0" max="60" value="51" required>
+            </div>
+          </div>
+          <div style="margin-top:14px;padding:12px;border-radius:10px;background:var(--primary-soft);display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:0.85rem;font-weight:600;">Calculated Total &amp; Grade Preview:</span>
+            <strong id="acaGradePreview" style="color:var(--primary-dark);">85 / 100 (Grade: A+)</strong>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="window.SI.App.closeModal('academicFormModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Official Transcript Modal -->
+  <div class="modal-overlay" id="transcriptModal">
+    <div class="modal modal-lg">
+      <div class="modal-header no-print">
+        <h3 class="modal-title">Official Academic Transcript</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="transcriptStudentPicker" class="form-control" style="height:34px;font-size:0.82rem;width:auto;"></select>
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.print()"><i data-lucide="printer"></i> Print</button>
+          <button type="button" class="modal-close" onclick="window.SI.App.closeModal('transcriptModal')"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <div class="modal-body" id="transcriptBody"></div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/academics.js"></script>
+</body>
+</html>
